@@ -48,13 +48,17 @@ alias wipedd='. ~/source/wipedd.sh'
 
 export NVM_DIR="$HOME/.nvm"
 lazy_load_nvm() {
-  unset -f node npm npx nvm
+  unset -f node npm npx nvm pnpm
   [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
 }
 node() { lazy_load_nvm; node "$@"; }
 npm()  { lazy_load_nvm; npm "$@"; }
 npx()  { lazy_load_nvm; npx "$@"; }
 nvm()  { lazy_load_nvm; nvm "$@"; }
+# Homebrew's pnpm is #!/usr/bin/env node and sits on PATH before nvm loads,
+# so bare `pnpm` fails with "env: node: No such file or directory" until nvm
+# is sourced. Lazy-load through the same hook as node/npm.
+pnpm() { lazy_load_nvm; pnpm "$@"; }
 
 # 1Password CLI secrets — skip when no TTY or non-interactive; requires `op` on PATH.
 if [[ -o interactive ]] && [[ -t 0 ]] && [[ -t 1 ]] && command -v op >/dev/null 2>&1; then
@@ -78,3 +82,6 @@ export GOPRIVATE=github.com/docker
 source "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc"
 source "$(brew --prefix)/share/google-cloud-sdk/completion.zsh.inc"
 export PATH="/usr/local/codeql:$PATH"
+
+# safe-defaults: package-manager wrappers
+export PATH="/Users/stanislavhamara/.local/bin:$PATH"
