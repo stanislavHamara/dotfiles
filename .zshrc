@@ -1,7 +1,7 @@
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM="$HOME/.zsh"
 ZSH_THEME="tercete"
-plugins=(git z wsl vi-mode ssh-agent gpg-agent)
+plugins=(git z vi-mode)
 source "$ZSH/oh-my-zsh.sh"
 
 # Load local binaries
@@ -17,6 +17,7 @@ export VISUAL=vim
 # Customize `ls` colours
 export LSCOLORS=ExGxBxDxCxEgEdxbxgxcxd
 
+
 # Set aliases
 alias gs="git status -sb"
 alias gd="git diff"
@@ -28,13 +29,11 @@ alias dotfiles="git --git-dir=$HOME/.dotfiles --work-tree=$HOME"
 alias cdr="cd $(git rev-parse --show-toplevel)"
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
-# Docker specific aliases
-alias yl="yarn run lint --fix"
+# Docker / cloud aliases
 alias a='export AWS_PROFILE=$(aws configure list-profiles | fzf)'
 alias k="kubectl"
 alias d="docker"
 alias h="docker harmonia"
-alias kn="kubens"
 alias ar='infra-cli aws init -y'
 alias al='infra-cli aws login -y'
 alias ac='eval $(aws configure export-credentials --format env)'

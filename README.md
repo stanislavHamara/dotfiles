@@ -1,71 +1,40 @@
-# Alex's dotfiles
+# Dotfiles
 
-## Setup
+Bare-repo setup for macOS (zsh, git, ssh). Forked from [Alex Tercete's
+dotfiles](https://github.com/alextercete/dotfiles); trimmed to what this machine
+still uses.
 
-### Windows
-
-1. Install [Git](https://git-scm.com/download/win)
-
-### macOS
-
-1. Install [Homebrew](https://brew.sh/)
-
-1. Run
-
-   ```shell
-   brew install git gpg pinentry-mac
-   echo "pinentry-program /usr/local/bin/pinentry-mac" >> ~/.gnupg/gpg-agent.conf
-   gpg-connect-agent reloadagent /bye
-   ```
-
-### Ubuntu
-
-1. Run
-
-   ```shell
-   sudo apt update
-   sudo apt install -y curl git zsh
-   ```
-
-## Installation
-
-Install [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh):
+## Install
 
 ```shell
-git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+git clone --bare git@github.com:stanislavhamara/dotfiles.git ~/.dotfiles
+git --git-dir=$HOME/.dotfiles --work-tree=$HOME checkout
+git --git-dir=$HOME/.dotfiles --work-tree=$HOME config --local status.showUntrackedFiles no
 ```
 
-Make Zsh your default shell:
+Install [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) if needed, then
+`chsh -s $(which zsh)` and restart the terminal.
 
-```shell
-chsh -s /bin/zsh
-```
-
-Download and run the [install script](https://gist.github.com/stanislavHamara/0b59c210e1f3f796d39c19b9113e2d33). Alternatively, run the following:
-
-```shell
-sh -c "$(curl -s https://gist.github.com/stanislavHamara/0b59c210e1f3f796d39c19b9113e2d33/raw/dotfiles.sh)" sh <github-username>
-```
-
-Restart your terminal. Alternatively, run the following:
-
-```shell
-exec zsh
-```
-
-## Configuration
-
-Configure your Git user:
+## Git identity
 
 ```shell
 git config --file ~/.gitconfig.user user.name "<name>"
 git config --file ~/.gitconfig.user user.email "<email>"
-git config --file ~/.gitconfig.user user.signingkey "<signing-key>"
+git config --file ~/.gitconfig.user user.signingkey "<ssh-signing-key>"
 ```
 
-If you're using Keybase, configure your PGP key:
+Commits are signed with SSH via 1Password (`gpg.format = ssh`). Keep
+`~/.config/git/allowed_signers` and the 1Password SSH agent configured locally.
+
+## Day-to-day
 
 ```shell
-keybase pgp export | gpg --import
-keybase pgp export --secret | gpg --allow-secret-key-import --import
+alias dotfiles="git --git-dir=$HOME/.dotfiles --work-tree=$HOME"
+dotfiles status
+dotfiles add -u
+dotfiles commit
+dotfiles push
 ```
+
+Machine-local bits (1Password `SSH_AUTH_SOCK`, DR host keys, etc.) stay
+untracked — do not commit them to this public repo.
